@@ -1,42 +1,34 @@
-\# CourseLLMProject
+# CourseLLMProject
+
+
+## 课程智能答疑与学习辅助系统（Java + Spring Boot + Thymeleaf + LLM）
+
+
+## 一、项目简介
 
 
 
->  课程智能答疑与学习辅助系统（Java + Spring Boot + Thymeleaf + LLM）
+本项目是一个基于 **Java 全栈** 的课程智能答疑系统，前端使用 **Thymeleaf** 渲染页面，后端使用 **Spring Boot** 管理业务逻辑，数据库使用 **MySQL** 持久化存储用户数据、课程信息、Prompt、聊天记录和调用日志。  
 
 
 
-\## 一、项目简介
+系统通过封装的 **LLMService** 调用外部大语言模型，实现智能问答功能。 
 
 
 
-本项目是一个基于 \*\*Java 全栈\*\* 的课程智能答疑系统，前端使用 \*\*Thymeleaf\*\* 渲染页面，后端使用 \*\*Spring Boot\*\* 管理业务逻辑，数据库使用 \*\*MySQL\*\* 持久化存储用户数据、课程信息、Prompt、聊天记录和调用日志。  
+## 二、技术栈
 
 
 
-系统通过封装的 \*\*LLMService\*\* 调用外部大语言模型，实现智能问答功能。 
+- **前端**：Thymeleaf + HTML + CSS  
+- **后端**：Spring Boot  
+- **数据库**：MySQL + Spring Data JPA  
+- **LLM 调用**：HTTP API  
+- **构建工具**：Maven  
 
 
 
-\## 二、技术栈
-
-
-
-\- \*\*前端\*\*：Thymeleaf + HTML + CSS  
-
-\- \*\*后端\*\*：Spring Boot  
-
-\- \*\*数据库\*\*：MySQL + Spring Data JPA  
-
-\- \*\*LLM 调用\*\*：HTTP API  
-
-\- \*\*构建工具\*\*：Maven  
-
-
-
-\## 三、文件夹结构与分工
-
-
+## 三、文件夹结构与分工
 
 CourseLLMProject/
 
@@ -68,21 +60,21 @@ CourseLLMProject/
 
 
 
-\- \*\*潘展鸿\*\*：Service 层（LLMService）、架构设计、文档、答辩  
+- **A潘展鸿**：Service 层（LLMService）、架构设计、文档、答辩  
 
-\- \*\*王劲松\*\*：DAO 层、数据库访问、数据接口  
+- **B王劲松**：DAO 层、数据库访问、数据接口  
 
-\- \*\*王胤凯\*\*：Controller + 前端页面、页面渲染与交互  
+- **C王胤凯**：Controller + 前端页面、页面渲染与交互  
 
-\- \*\*莫朕煜\*\*：测试用例、文档辅助、PPT制作、答辩辅助  
-
-
-
-\## 四、快速启动指南
+- **D莫朕煜**：测试用例、文档辅助、PPT制作、答辩辅助  
 
 
 
-1\. \*\*克隆或下载项目\*\*
+## 四、快速启动指南
+
+
+
+1. **克隆或下载项目**
 
 
 
@@ -94,7 +86,7 @@ cd CourseLLMProject
 
 ```
 
-2\. \*\*配置数据库\*\*
+2. **配置数据库**
 
 
 
@@ -120,7 +112,7 @@ spring.jpa.hibernate.ddl-auto=update
 
 ```
 
-3\. \*\*配置 LLM API Key\*\*
+3. **配置 LLM API Key**
 
 
 
@@ -138,7 +130,7 @@ llm.api.url=https://api.example.com/v1/llm
 
 ```
 
-4\. \*\*编译与运行\*\*
+4. **编译与运行**
 
 
 
@@ -152,7 +144,7 @@ mvn spring-boot:run
 
 ```
 
-5\. \*\*访问系统\*\*
+5. **访问系统**
 
 
 
@@ -164,19 +156,19 @@ mvn spring-boot:run
 
 
 
-\## 五、注意事项
+## 五、注意事项
 
 
 
 * 每个组员只修改自己负责的模块，避免冲突：
 
-&nbsp;	\* Service 层 → 你负责	
+  * Service 层 → 潘展鸿	
 
-&nbsp;	\* DAO 层 → B
+  * DAO 层 → 王劲松
 
-&nbsp;	\* Controller + templates → C
+  * Controller + templates → 王胤凯
 
-&nbsp;	\* Test + 文档 → D
+  * Test + 文档 → 莫朕煜
 
 * LLM 调用接口封装在 LLMService.java，不要直接在 Controller 调用外部 API
 * 所有数据库操作通过 DAO 层完成，Service 层只负责业务逻辑
