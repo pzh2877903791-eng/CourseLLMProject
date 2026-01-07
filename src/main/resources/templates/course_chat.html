@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${course.name} + ' - 对话'">课程对话</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; background: #f6f7fb; }
+        .layout { max-width: 900px; margin: 20px auto; padding: 0 10px; }
+        .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+        .chat { background:#fff; border:1px solid #e8e8ef; border-radius:12px; padding:12px; min-height: 400px; }
+        .msg { padding:10px 12px; border-radius:10px; margin:8px 0; max-width: 80%; white-space: pre-wrap; }
+        .user { background:#e9f0ff; align-self:flex-end; margin-left:auto; }
+        .assistant { background:#f2f1ff; }
+        .system { background:#f7f7f7; color:#555; font-style: italic; }
+        .composer { display:flex; gap:8px; margin-top:10px; }
+        .composer textarea { flex:1; padding:10px; border:1px solid #dcdfea; border-radius:10px; resize: vertical; min-height: 60px; }
+        .btn { background:#6c5ce7; color:#fff; padding:10px 14px; border:none; border-radius:10px; cursor:pointer; }
+        .btn:hover { background:#5b4fd3; }
+    </style>
+    <script>
+        window.addEventListener('load', function() {
+            const chat = document.getElementById('chatScroll');
+            if (chat) chat.scrollTop = chat.scrollHeight;
+        });
+    </script>
+    <style>
+        #chatScroll { max-height: 60vh; overflow-y: auto; display:flex; flex-direction:column; }
+    </style>
+    <script>
+        function submitIfCtrlEnter(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.target.form.submit();
+            }
+        }
+    </script>
+    <style>
+        .back { text-decoration:none; color:#6c5ce7; }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <div class="topbar">
+        <div>
+            <a class="back" th:href="@{/}">返回</a>
+            <h2 th:text="${course.name}">课程名</h2>
+        </div>
+    </div>
+    <div class="chat" id="chatScroll">
+        <div th:each="m : ${messages}" th:class="'msg ' + ${#strings.toLowerCase(m.role.name())}">
+            <div th:text="${m.content}">消息</div>
+        </div>
+        <div th:if="${#lists.isEmpty(messages)}" class="msg system">欢迎来到课程对话区，请输入你的问题。</div>
+    </div>
+    <form class="composer" th:action="@{|/courses/${course.id}/send|}" method="post">
+        <textarea name="userInput" placeholder="输入你的问题，Ctrl+Enter 发送" onkeydown="submitIfCtrlEnter(event)" required></textarea>
+        <button class="btn" type="submit">发送</button>
+    </form>
+</div>
+</body>
+</html>
+
+

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prompt 模板管理</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif; background: #f6f7fb; }
+        .layout { max-width: 1000px; margin: 20px auto; padding: 0 10px; }
+        .grid { display:grid; grid-template-columns: 2fr 1fr; gap:14px; }
+        .card { background:#fff; border:1px solid #e8e8ef; border-radius:10px; padding:14px; }
+        textarea, input, select { width:100%; padding:10px; border:1px solid #dcdfea; border-radius:8px; }
+        label { display:block; font-size:13px; color:#445; margin:8px 0 4px; }
+        .btn { background:#6c5ce7; color:#fff; padding:10px 14px; border:none; border-radius:8px; cursor:pointer; margin-top: 8px; }
+        .subtitle { color:#667; font-size:12px; }
+        .item { border-bottom:1px dashed #eee; padding:8px 0; }
+        .item:last-child { border-bottom:none; }
+        a { color:#6c5ce7; text-decoration:none; }
+    </style>
+</head>
+<body>
+<div class="layout">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2>Prompt 模板管理</h2>
+        <a th:href="@{/}" style="text-decoration:none;">返回</a>
+    </div>
+    <div class="grid">
+        <div class="card">
+            <h3>已存在模板</h3>
+            <div th:each="p : ${prompts}" class="item">
+                <div>
+                    <strong th:text="${p.name}">模板名</strong>
+                    <span class="subtitle" th:text="'(' + ${p.scope} + ')'">SCOPE</span>
+                </div>
+                <div class="subtitle">变量: <span th:text="${p.variablesCsv}">courseName,teacher</span></div>
+                <pre style="white-space: pre-wrap; background:#f7f7fb; padding:8px; border-radius:8px;" th:text="${p.systemPrompt}">系统提示</pre>
+            </div>
+        </div>
+        <div class="card">
+            <h3>新建模板</h3>
+            <form method="post" th:object="${newPrompt}">
+                <label>名称</label>
+                <input type="text" th:field="*{name}" required>
+                <label>作用域</label>
+                <select th:field="*{scope}">
+                    <option th:each="s : ${scopes}" th:value="${s}" th:text="${s}">GLOBAL</option>
+                </select>
+                <label>变量（逗号分隔）</label>
+                <input type="text" th:field="*{variablesCsv}" placeholder="例如：courseName,teacherName">
+                <label>系统提示（system prompt）</label>
+                <textarea rows="8" th:field="*{systemPrompt}" placeholder="可使用 {{courseName}} 等变量" required></textarea>
+                <label>用户提示（可选）</label>
+                <textarea rows="4" th:field="*{userPrompt}" placeholder="可使用 {{courseName}} 等变量"></textarea>
+                <button class="btn" type="submit">保存</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+
+

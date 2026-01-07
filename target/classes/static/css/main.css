@@ -1,0 +1,19 @@
+/* Minimal baseline styles */
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+a {
+    color: #6c5ce7;
+}
+
+pre {
+    margin: 8px 0;
+}
+
+
